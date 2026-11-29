@@ -563,7 +563,11 @@ function migrate(s){
       var dd={};
       for(var dk in p.days){ if(!Object.prototype.hasOwnProperty.call(p.days,dk)) continue;
         var dv=p.days[dk]||{};
-        dd[dk]={meals:Number(dv.meals)||0, weigh:Number(dv.weigh)||0, exercise:Number(dv.exercise)||0};
+        /* ★ 2026-11-29：这里原来只搬 meals/weigh/exercise，scale（上秤）被整份丢掉 ——
+           每次刷新 / 每次拉云端都会把已录的上秤分在本地抹掉，随后一上传就写回 0。
+           现在四个字段全搬，旧数据缺 scale 补 0。 */
+        dd[dk]={meals:Number(dv.meals)||0, weigh:Number(dv.weigh)||0, exercise:Number(dv.exercise)||0,
+                scale:Number(dv.scale)||0};
       }
       d.days=dd;
     }
@@ -1305,13 +1309,16 @@ function undo(){
   var a=undoStack.pop();
   if(!a){ toast('没有可撤销的操作'); return; }
   var dt=getDay(a.id,a.day);
+  var _pre=(dt[a.field]||0);
   dt[a.field]=Math.max(0,(dt[a.field]||0)-a.delta);
+  if((dt[a.field]||0)!==_pre) markVolatileDay(a.day);   /* ★ 真减了才标记：本轮上传该天跳过 max */
   save(); renderAll();
 }
 function clearDay(){
   if(!scoringOpen()) return;
   var id=editId(), d=currentDay();
   state.players[id].days[d]={meals:0,weigh:0,exercise:0,scale:0};
+  markVolatileDay(d);                    /* ★ 清空本日：本轮上传该天用本地值，别被 max 顶回来 */
   undoStack=[];
   save(); renderAll(); toast('已清空第'+d+'天');
 }
@@ -1839,7 +1846,7 @@ function stateHasData(s){
     if(c&&(c.text||c.done||c.saved)) return true;
     for(var d=1;d<=SEGMENT_DAYS;d++){
       var dt=p.days&&p.days[d];
-      if(dt&&((dt.meals||0)>0||(dt.weigh||0)>0||(dt.exercise||0)>0)) return true;
+      if(dt&&((dt.meals||0)>0||(dt.weigh||0)>0||(dt.exercise||0)>0||(dt.scale||0)>0)) return true;   /* ★ 带 scale，别把「只有上秤分」的数据当成空 */
     }
   }
   return false;
@@ -1866,6 +1873,7 @@ function applyRemote(remote){
     state.currentUser=ROSTER[keepUser]?keepUser:null;
     state.dayOverride=keepDay;
     chalDraft={}; editTarget=null; undoStack=[];
+    clearVolatileDays();                 /* ★ 状态已被云端整份替换，减分标记作废 */
     save({quiet:true});
     if(state.currentUser&&ROSTER[state.currentUser]) showMain(); else showLogin();
     renderAll();
@@ -1874,6 +1882,45 @@ function applyRemote(remote){
   }finally{ SYNC.applying=false; }
 }
 
+/* ---------- 本人 days 的合并：逐天逐字段取 max（2026-11-29 修「擦分」）----------
+   旧行为：本人那一份 days 是「整份本地替换」。某台设备本地没有 scale 字段时，
+   它一上传就把云端已录的上秤分整份冲掉 —— 这是 lmh 六天 scale 反复变 0 的根因。
+   新行为：对每天 d 的 meals/weigh/exercise/scale 各取 Math.max(本地, 云端)，只增不减；
+           云端有而本地没有的天一并保留。
+   ★ 例外：本会话内被「撤销 / 清空本日」显式减分过的那一天，直接用本地值、跳过 max，
+           否则撤销当场就失效。标记只存内存（volatileDays），不进 localStorage、不上云，
+           上传成功后清空 → 下一次正常上传即恢复 max 行为。 */
+var DAY_FIELDS=['meals','weigh','exercise','scale'];
+var volatileDays={};
+function markVolatileDay(d){ if(d!==undefined&&d!==null&&d!=='') volatileDays[String(d)]=true; }
+function isVolatileDay(d){ return !!volatileDays[String(d)]; }
+function clearVolatileDays(){ volatileDays={}; }
+function volatileList(){
+  var a=[],k; for(k in volatileDays){ if(volatileDays[k]) a.push(Number(k)); }
+  a.sort(function(x,y){ return x-y; }); return a;
+}
+function mergeDayMax(loc,rem){
+  var out={},k;
+  if(rem&&typeof rem==='object'){ for(k in rem) out[k]=rem[k]; }
+  if(loc&&typeof loc==='object'){ for(k in loc) out[k]=loc[k]; }   /* 本地其它字段优先 */
+  DAY_FIELDS.forEach(function(f){
+    var a=Number((loc&&loc[f])||0)||0, b=Number((rem&&rem[f])||0)||0;
+    out[f]=Math.max(a,b);
+  });
+  return out;
+}
+function mergeMineDays(localDays,remoteDays){
+  var out={},d;
+  localDays=(localDays&&typeof localDays==='object')?localDays:{};
+  remoteDays=(remoteDays&&typeof remoteDays==='object')?remoteDays:{};
+  for(d in remoteDays){ if(!(d in out)) out[d]=remoteDays[d]; }      /* 云端有、本地没有的天 */
+  for(d in localDays){
+    if(isVolatileDay(d)) out[d]=localDays[d];                        /* ★ 显式减分那天：本地说了算 */
+    else if(remoteDays[d]!==undefined&&remoteDays[d]!==null) out[d]=mergeDayMax(localDays[d],remoteDays[d]);
+    else out[d]=localDays[d];
+  }
+  return out;
+}
 /* ---------- 上传（先 GET 拿 sha / 先比 updatedAt）---------- */
 function doUpload(opt){
   opt=opt||{};
@@ -1915,7 +1962,9 @@ function doUpload(opt){
           /* ★★ 皇冠/刀是全队共享的，个人设备无权改 —— 一律以云端为准。
              否则任何人的旧设备一上传，就会把刚结算加的冠冲回去（10-19 实际发生过）。 */
           if(_m.players&&_m.players[_me]&&remote.players&&remote.players[_me]){
-            var _mine={days:_m.players[_me].days||{},
+            /* ★★ 逐天取max标记（2026-11-29）：本人 days 逐天逐字段取 max(本地,云端)，
+               而非整份本地替换 —— 落后设备上传不会再把云端已录的上秤分擦成 0。 */
+            var _mine={days:mergeMineDays(_m.players[_me].days||{},remote.players[_me].days||{}),
                        challenge:_m.players[_me].challenge,
                        avatar:_m.players[_me].avatar,
                        crowns:remote.players[_me].crowns,
@@ -1931,6 +1980,7 @@ function doUpload(opt){
         }
       }
       return cloudPut(putText,res.sha,msgOf(p)).then(function(j){
+        clearVolatileDays();            /* ★ 上传成功＝减分已落到云端，恢复 max 行为 */
         SYNC.remoteSha=(j&&j.content&&j.content.sha)||res.sha||null;
         SYNC.authFailed=false; SYNC.lastSync=Date.now();
         syncSet('ok',(p.compressed&&p.compressed.length)?('已连接 · 已上传（压缩了 '+p.compressed.length+' 个头像）'):'已连接 · 已上传到云端');
@@ -1940,6 +1990,7 @@ function doUpload(opt){
         if(e&&e.status===409){                      /* 别人刚改过 → 重取 sha 再传一次 */
           return cloudGet().then(function(res2){
             return cloudPut(putText,res2.sha,msgOf(p)).then(function(j){
+              clearVolatileDays();      /* ★ 同上：重试成功也清标记 */
               SYNC.remoteSha=(j&&j.content&&j.content.sha)||res2.sha||null;
               SYNC.authFailed=false; SYNC.lastSync=Date.now();
               syncSet('ok','已连接 · 已上传（重试成功）');
@@ -2238,7 +2289,14 @@ window.APP={
     save(); renderAll();
   },
   _add:function(kind){ if(kind==='weigh') addWeigh(); else if(kind==='exercise') addExercise(); else addMeal(); },
+  _addScale:function(){ addScale(); },
+  _undo:function(){ undo(); },
   _clear:function(){ clearDay(); },
+  /* ★ 自测：本人 days 合并（逐天取max）与「减分标记」 */
+  _mergeMineDays:function(local,remote){ return mergeMineDays(local,remote); },
+  _volatile:function(){ return volatileList(); },
+  _markVolatile:function(d){ markVolatileDay(d); return volatileList(); },
+  _clearVolatile:function(){ clearVolatileDays(); return []; },
   _openSettle:function(){ openSettle(); },
   _page:function(n){ cardPage=n; renderCard(); },
   backupNow:backupNow,
