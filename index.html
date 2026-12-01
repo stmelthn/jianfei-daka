@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<meta name="theme-color" content="#0b6d9e"/>
+<meta name="theme-color" content="#2F8F3E"/>
 <title>减肥群 · 计分</title>
 <style>
 :root{
   --gold:#f5c542; --gold-d:#a8720a; --ink:#1c2329; --sub:#6b7a86;
-  --felt:#0b6d9e; --line:#dce9f2;
+  --felt:#2F8F3E; --line:#D9EBD3;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   color:var(--ink);
-  background:radial-gradient(circle at 50% -10%,#1a95d4 0%,#0b6d9e 45%,#04283d 100%);
-  background-attachment:fixed;
+  background-color:#7CD44C;
+  background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjgnIGhlaWdodD0nMTI4JyB2aWV3Qm94PScwIDAgMTI4IDEyOCc+PGcgb3BhY2l0eT0nMC41NSc+PGNpcmNsZSBjeD0nMjQnIGN5PScyNicgcj0nMTAnIGZpbGw9JyNGRjdGNkUnLz48Y2lyY2xlIGN4PScyNCcgY3k9JzI2JyByPScxMCcgZmlsbD0nbm9uZScgc3Ryb2tlPScjRTA1NjNGJyBzdHJva2Utd2lkdGg9JzEuNCcvPjxwYXRoIGQ9J00yNCAxMyBsNCA2IGwtNCAtMS42IGwtNCAxLjYgeicgZmlsbD0nIzNFOEMzQScvPjxwYXRoIGQ9J00xMDQgMTkgbDcgMjcgbC0xNCAwIHonIGZpbGw9JyNGRjlFM0QnLz48cGF0aCBkPSdNMTAwIDE5IGwtNiAtNyBNMTA0IDE5IGwwIC05IE0xMDggMTkgbDYgLTcnIHN0cm9rZT0nIzRDOUEzQScgc3Ryb2tlLXdpZHRoPScyLjQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzY0JyBjeT0nNzQnIHI9JzknIGZpbGw9JyM0RkE4M0YnLz48Y2lyY2xlIGN4PSc1MycgY3k9JzgxJyByPSc3JyBmaWxsPScjNURCQTQ5Jy8+PGNpcmNsZSBjeD0nNzUnIGN5PSc4MScgcj0nNycgZmlsbD0nIzVEQkE0OScvPjxyZWN0IHg9JzYxJyB5PSc4Nicgd2lkdGg9JzYnIGhlaWdodD0nMTEnIHJ4PScyLjYnIGZpbGw9JyM4RkNCNkUnLz48ZWxsaXBzZSBjeD0nMjInIGN5PScxMDEnIHJ4PScxMScgcnk9JzYnIGZpbGw9JyM4RkNCNkUnIHRyYW5zZm9ybT0ncm90YXRlKC0yNSAyMiAxMDEpJy8+PGNpcmNsZSBjeD0nMjInIGN5PScxMDEnIHI9JzIuNCcgZmlsbD0nI0VBRkJDOCcvPjxlbGxpcHNlIGN4PScxMDUnIGN5PSc5Nycgcng9JzExJyByeT0nNicgZmlsbD0nIzhGQ0I2RScgdHJhbnNmb3JtPSdyb3RhdGUoMjAgMTA1IDk3KScvPjxjaXJjbGUgY3g9JzEwNScgY3k9Jzk3JyByPScyLjQnIGZpbGw9JyNFQUZCQzgnLz48Y2lyY2xlIGN4PSc0NCcgY3k9JzQ2JyByPScyJyBmaWxsPScjRkZGRkZGJyBvcGFjaXR5PScwLjgnLz48Y2lyY2xlIGN4PSc4NycgY3k9JzUyJyByPScyJyBmaWxsPScjRkZGRkZGJyBvcGFjaXR5PScwLjgnLz48Y2lyY2xlIGN4PSc2NCcgY3k9JzI5JyByPScyJyBmaWxsPScjRkZGRkZGJyBvcGFjaXR5PScwLjgnLz48L2c+PC9zdmc+"),
+    linear-gradient(180deg,#2F8F3E 0%,#57B845 38%,#8FD968 100%);
+  background-repeat:repeat,no-repeat;
+  background-size:128px 128px,100% 100%;
+  background-attachment:fixed,fixed;
+  background-position:0 0,0 0;
   min-height:100vh;
 }
 .hidden{display:none !important;}
@@ -73,7 +78,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 
 /* ---------- 排行榜 ---------- */
 .board{background:rgba(255,255,255,.97);border-radius:15px;margin:0 auto;padding:9px 11px 11px;box-shadow:0 6px 18px rgba(0,0,0,.25);}
-.board h3{margin:2px 0 7px;font-size:14.5px;text-align:center;color:#0b6d9e;letter-spacing:2px;font-weight:900;}
+.board h3{margin:2px 0 7px;font-size:14.5px;text-align:center;color:#1E7C3A;letter-spacing:2px;font-weight:900;}
 .blist{list-style:none;margin:0;padding:0;}
 .blist li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;margin-bottom:4px;}
 .blist li .rk{width:20px;text-align:center;font-weight:900;color:#8b98a3;font-size:14px;flex:0 0 auto;}
@@ -85,7 +90,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
   font-weight:800;line-height:1.5;padding:8px 12px;border-radius:10px;margin:0 0 10px;
   text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.18);}
 .starnum{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;
-  color:#0b6d9e;background:rgba(26,149,212,.13);border-radius:8px;padding:1px 6px;
+  color:#1E7C3A;background:rgba(26,149,212,.13);border-radius:8px;padding:1px 6px;
   letter-spacing:0;vertical-align:middle;}
 .blist li .av{width:32px;height:32px;border-radius:50%;background:#fff;color:#111;border:2px solid #e0b64a;
   display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex:0 0 auto;overflow:hidden;}
@@ -93,12 +98,12 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 .blist li .nmc{flex:1;min-width:0;display:flex;flex-direction:column;}
 .blist li .nm{font-weight:800;font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .blist li .ttag{font-size:10.5px;font-weight:800;color:#a8720a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.blist li .pt{font-weight:900;font-size:18px;color:#0b6d9e;}
+.blist li .pt{font-weight:900;font-size:18px;color:#1E7C3A;}
 .blist li.me{background:linear-gradient(90deg,#fff2c9,#ffe9a3);box-shadow:inset 0 0 0 2px var(--gold);}
 .blist li.me .rk{color:#a8720a;}
 
 /* 排行榜内的挑战墙 */
-.cbh{margin:8px 0 5px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:900;color:#0b6d9e;letter-spacing:1.5px;}
+.cbh{margin:8px 0 5px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:900;color:#1E7C3A;letter-spacing:1.5px;}
 .cblist{list-style:none;margin:0;padding:0;}
 .cblist li{display:flex;align-items:baseline;gap:5px;padding:5px 6px;border-radius:9px;font-size:13px;}
 .cblist li:nth-child(odd){background:#f7fafc;}
@@ -110,7 +115,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 
 /* ---------- 本期挑战 ---------- */
 .chalpanel{background:#fff;border-radius:15px;padding:10px 11px;margin-top:9px;box-shadow:0 6px 18px rgba(0,0,0,.25);}
-.chalpanel h3{margin:0 0 6px;font-size:14.5px;font-weight:900;color:#0b6d9e;letter-spacing:1px;}
+.chalpanel h3{margin:0 0 6px;font-size:14.5px;font-weight:900;color:#1E7C3A;letter-spacing:1px;}
 .chalpanel h3 .admin{font-size:11px;color:#b07a00;font-weight:800;letter-spacing:0;}
 .chalrow{display:flex;align-items:center;gap:8px;padding:4px 0;}
 .chalrow .av{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;border:2px solid var(--gold);
@@ -129,7 +134,15 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 .chalbar .btn-primary{padding:10px;font-size:16px;letter-spacing:3px;}
 .lockhint2{text-align:center;font-size:11.5px;font-weight:800;color:#b07a00;}
 .note{margin-top:8px;padding:8px 9px;border-radius:9px;background:#f2f8f4;color:#28543c;font-size:12px;line-height:1.55;font-weight:700;}
-.note b{color:#0b6d9e;}
+.note b{color:#1E7C3A;}
+/* ---------- 每日任务（自定义名称）输入行 ---------- */
+.taskrow{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);}
+.taskrow .nm{font-size:12.5px;font-weight:800;color:#28543c;margin-bottom:5px;line-height:1.5;}
+.taskrow .tline{display:flex;align-items:center;gap:7px;}
+.taskrow input[type=text]{flex:1;min-width:0;padding:8px 9px;border-radius:9px;border:2px solid var(--line);font-size:13.5px;font-family:inherit;font-weight:600;background:#fff;outline:0;}
+.taskrow input[type=text]:focus{border-color:var(--gold);}
+.taskrow button{flex:0 0 auto;padding:9px 13px;border-radius:9px;font-size:13.5px;font-weight:800;background:#fff;border:2px solid var(--line);color:#26323a;}
+.taskrow .lockhint2{margin-top:5px;}
 
 /* ---------- 计分器 ---------- */
 .counter{background:#fff;border-radius:15px;padding:10px 11px;margin-top:9px;box-shadow:0 6px 18px rgba(0,0,0,.25);}
@@ -144,7 +157,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 .daypick{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);font-weight:700;}
 .daypick select{padding:5px 7px;border-radius:8px;border:2px solid var(--line);font-size:13.5px;font-weight:700;background:#fff;}
 .stat{margin:8px 0 3px;padding:8px 9px;border-radius:11px;background:#f5f8fa;font-size:13.5px;line-height:1.6;color:#26323a;}
-.stat b{font-size:19px;color:#0b6d9e;}
+.stat b{font-size:19px;color:#1E7C3A;}
 .stat .cap{color:#b07a00;font-size:11.5px;font-weight:700;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
 .btn-primary.save{margin-top:9px;font-size:20px;}
@@ -195,7 +208,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 .privi{margin-top:8px;padding:9px 10px;border-radius:11px;background:#eef7f1;color:#0d5c30;font-size:12.5px;font-weight:700;line-height:1.55;}
 .recgrid{margin:6px 0 0;}
 .recgrid .r{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:700;}
-.recgrid .r span:last-child{font-weight:900;color:#0b6d9e;}
+.recgrid .r span:last-child{font-weight:900;color:#1E7C3A;}
 .quote{margin:12px 0 3px;padding:12px;border-radius:13px;background:linear-gradient(180deg,#fffdf3,#fff2cf);text-align:center;font-size:18px;font-weight:900;color:#8a2010;}
 .killbox{margin:6px 0 9px;padding:9px 11px;border-radius:13px;background:linear-gradient(180deg,#2a2f36,#15191d);color:#fff;box-shadow:inset 0 0 0 2px #b8860b;}
 .killbox .krow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:13.5px;}
@@ -243,7 +256,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
 
 <!-- ============ 登录页（只有名牌，点一下就进）============ -->
 <div id="loginScreen" class="screen">
-  <div class="lseason">【s3-大水赛季】健康饮水打卡</div>
+  <div class="lseason">【s4-蔬菜赛季】蔬菜打卡</div>
   <div class="lsub">点一下自己的名牌，直接进</div>
   <div class="login-box">
     <div class="quick-grid" id="quickGrid"></div>
@@ -256,7 +269,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
     <div id="devBanner" class="devbanner hidden">🧪 测试模式已开启：时间锁已放开，打卡会写入正式数据 —— 测完请到设置里关掉</div>
     <header class="topbar">
       <div class="topseason">
-        <div class="s1">【s3-大水赛季】健康饮水打卡</div>
+        <div class="s1">【s4-蔬菜赛季】蔬菜打卡</div>
         <div class="s2" id="segLine">第1赛段 · 10月23日开赛</div>
       </div>
       <button class="gearbtn" id="btnGear" title="设置">⚙</button>
@@ -268,7 +281,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
     </div>
 
     <div class="board">
-      <h3>本赛段排行榜 <span style="font-size:10.5px;font-weight:700;color:#5b7f96;letter-spacing:0;">· 3人赛制</span></h3>
+      <h3>本赛段排行榜 <span style="font-size:10.5px;font-weight:700;color:#5b7f96;letter-spacing:0;">· 4人赛制</span></h3>
       <ul class="blist" id="boardList"></ul>
       <div class="cbh">本期挑战</div>
       <ul class="cblist" id="boardChal"></ul>
@@ -277,7 +290,15 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
     <div class="chalpanel">
       <h3>本期挑战 <span class="admin">（每人 1 条 · 这里只显示自己的）</span></h3>
       <div id="chalList"></div>
-      <div class="note">点「保存」才真正存住；保存后<b>只允许再改 1 次</b>，改过就锁住。勾选「✅ 完成」计入 <b>+12</b> 挑战分（不受每日 6 分上限限制）。</div>
+      <div class="taskrow">
+        <div class="nm">每日任务（名字自己起，不填就叫「日课」· 每天点 1 次 +2 分）</div>
+        <div class="tline">
+          <input type="text" id="taskNameInput" maxlength="24" placeholder="例如：日课 / 拉伸10分钟 / 早睡"/>
+          <button id="btnTaskSave">保 存</button>
+        </div>
+        <div class="lockhint2" id="taskHint"></div>
+      </div>
+      <div class="note">挑战：点「保存」才真正存住，保存后<b>只允许再改 1 次</b>，改过就锁住；勾选「✅ 完成」计入 <b>+20</b> 挑战分（不占每日 10 分上限）。<br>每日任务的<b>名字随时可以改</b>，不填也能直接点（默认叫「日课」）。</div>
     </div>
 
     <div class="counter">
@@ -292,15 +313,16 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
       <div class="stat" id="counterStat"></div>
 
       <div class="grid2">
-        <button class="btn-ghost btn-plus" id="btnMeal">＋ 喝够2L水（≥50%为热水）</button>
-        <button class="btn-ghost btn-plus" id="btnWeigh">＋ 没喝含糖饮料</button>
+        <button class="btn-ghost btn-plus" id="btnMeal">＋ 吃够500g蔬菜</button>
+        <button class="btn-ghost btn-plus" id="btnWeigh">＋ 吃够几种蔬菜</button>
         <button class="btn-ghost btn-plus" id="btnExercise">＋ 健康吃饭</button>
         <button class="btn-ghost btn-plus" id="btnScale">＋ 上秤</button>
+        <button class="btn-ghost btn-plus" id="btnDaily" style="grid-column:1/-1;">＋ 每日任务：日课（+2）</button>
         <button class="btn-ghost btn-minus" id="btnUndo">－ 撤销</button>
-        <button class="btn-ghost" id="btnClear" style="grid-column:1/-1;">清空本日</button>
+        <button class="btn-ghost" id="btnClear">清空本日</button>
       </div>
 
-      <div class="note">计分说明：日常分（每天上限 <b>6</b> 分＝<b>喝够2L水且饮水50%以上为热水 +1</b> ＋ <b>没喝含糖饮料 +1</b> ＋ <b>健康吃饭每餐 +1（每天最多 3 分）</b> ＋ <b>上秤 +1</b>）＋ 挑战分（完成 <b>+12</b>，不占每日上限）＝ 该赛段总分。<br/>结算：本赛段第 2、3 名各向第 1 名进贡 <b>6r</b>（合计 12r）。本季为 S3「大水赛季」，4 人同场（含芋头）；<b>仅按赛段结算进贡（第 2–4 名各出 6r → 第 1 名收 18r）</b>，<b>本季不设赛季总结算</b>。</div>
+      <div class="note">计分说明：日常分（每天上限 <b>10</b> 分＝<b>吃够500g蔬菜 +1</b> ＋ <b>吃够几种蔬菜 每种 +1（每天最多 3 分）</b> ＋ <b>健康吃饭 每餐 +1（每天最多 3 分）</b> ＋ <b>上秤 +1</b> ＋ <b>每日任务 1 次 +2</b>）＋ 挑战分（完成 <b>+20</b>，不占每日上限）＝ 该赛段总分。<br/>结算：<b>第 2–4 名各向第 1 名进贡 6r（合计 18r）</b>。本季为 <b>S4「蔬菜赛季」</b>，4 人同场（含芋头）；<b>本季恢复赛季末总结算</b>（河贼王/河贼公 称号与敬献在赛季末启用）。</div>
 
       <button class="btn-primary save" id="btnSave">保 存</button>
       <button class="btn-primary" id="btnSettle" style="margin-top:8px;">结 算</button>
@@ -340,14 +362,15 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
     </div>
 
     <div class="setrow">
-      <label>赛段起始日期（当前写死为 S2 第 2 赛段，改代码里的 SEG_NO 即可）</label>
+      <label>赛段起始日期（当前写死为 S4 蔬菜赛季 第 1 赛段，改代码里的 SEG_NO 即可）</label>
       <div class="note" style="margin-top:0;">计分窗口 = 起始日起 <b>7 天</b>：起始日 00:00 — 第 7 日 24:00 全天可录分（无时段限制）；第 7 日 00:00 起开放结算。</div>
-      <div class="note" style="margin-top:8px;background:rgba(26,149,212,.10);border-left:3px solid #0b6d9e;padding:8px 10px;border-radius:6px;">
-        <b>📌 结算日与补分规则</b><br/>
-        · <b>第 7 日 24:00 赛段结束</b>，随即开放结算（主持人点结算，第 2、3 名各出 6r 给第 1 名，冠军 +1 星）<br/>
-        · <b>结束后再给 3 天补分期</b>（第 8–10 天）：这 3 天里所有人都能补录第 1–7 天<b>漏记的分</b>，下拉框选哪天就补哪天<br/>
+      <div class="note" style="margin-top:8px;background:rgba(124,212,76,.16);border-left:3px solid #2F8F3E;padding:8px 10px;border-radius:6px;">
+        <b>📌 结算日与补分规则（S4 蔬菜赛季 · 第 1 赛段）</b><br/>
+        · 赛段 7 天：<b>12-02 00:00 — 12-08 24:00</b>；<b>12-08 00:00 起</b>可点结算（主持人点，第 2–4 名各出 6r 给第 1 名，冠军 +1 星）<br/>
+        · <b>结束后再给 3 天补分期</b>（12-09 — 12-11）：这 3 天里所有人都能补录第 1–7 天<b>漏记的分</b>，下拉框选哪天就补哪天<br/>
         · 补分期<b>不能录入未来日期</b>，也只能补<b>自己</b>的分<br/>
-        · <b>补分期结束后计分键才真正锁死</b>，此后不能再改分
+        · <b>补分期结束后计分键才真正锁死</b>，此后不能再改分<br/>
+        · 每日上限 <b>10 分</b>＝蔬菜500g 1 ＋ 蔬菜种类 3 ＋ 健康吃饭 3 ＋ 上秤 1 ＋ 每日任务 2；挑战完成 <b>+20</b>（不占每日上限）
       </div>
       <input type="date" id="setStart"/>
     </div>
@@ -388,7 +411,7 @@ header.topbar{color:#fff;padding:2px 2px 6px;display:flex;align-items:flex-start
     <div class="confirmtext">
       将把本机数据全部恢复初始：<br/>
       头像回到四个汉字 · 每日计分清零 · 挑战全部清空 ·<br/>
-      皇冠回 <b>蛋蛋2 / 栋栋1 / 西瓜1 / 芋头0＋🔪</b> · 结算记录清除。<br/>
+      皇冠全部清零（4 人各 0 星）· 本期无刺客 ·<br/>
       <b>此操作不可撤销。</b>
     </div>
     <div class="modalnav">
@@ -414,19 +437,19 @@ var ROSTER={
   lmh:{char:'瓜',name:'西瓜'}
 };
 var ORDER=['hyt','gd','clm','lmh'];
-var SEASON='s3-大水赛季';
-var SEG_NO=1;                                  /* ←★ S3 第 1 赛段（2026-11-23 起 7 天，11-30 结算） */
-var INIT_CROWNS={clm:0, lmh:0, gd:0, hyt:0};   /* ★ S3 开赛：星数清零（S2 荣誉见 S1/S2_HONORS 存档） */
+var SEASON='s4-蔬菜赛季';
+var SEG_NO=1;                                  /* ←★ S4 第 1 赛段（2026-12-02 起 7 天，12-08 起可结算，补录到 12-11） */
+var INIT_CROWNS={clm:0, lmh:0, gd:0, hyt:0};   /* ★ S4 开赛：四人星数全部归 0（S1–S3 荣誉另走历史存档） */
 var INIT_KNIVES={hyt:0, gd:0, clm:0, lmh:0};
-/* ★★ S2 赛段2 计分：每日上限 6 分（喝水1 + 控糖1 + 健康吃饭3 + 上秤1）
-   字段名沿用 meals/weigh/exercise 并新增 scale，只改语义，保证云端数据与旧代码兼容：
-     meals    → 喝够2L水且饮水50%以上为热水（两条件同时满足才计分）  +1（每天上限 1）
-     weigh    → 没喝含糖饮料（控糖）    +1（每天上限 1）
-     exercise → 健康吃饭                    +1/餐（每天上限 3）
-     scale    → 上秤                    +1（每天上限 1） */
-var MAX_MEALS=1, MAX_WEIGH=1, MAX_EXERCISE=3, MAX_SCALE=1, DAY_CAP=6, CHALLENGE_PTS=12;
-/* ★★ S3 参赛者：4 人。芋头(hyt) 本季参与【赛段】排名与进贡结算，
-   但不参与【赛季】结算（本季另定：不设赛季总结算，仅按赛段结算） */
+/* ★★ S4 蔬菜赛季 赛段1 计分：每日上限 10 分
+   字段复用（云端旧数据继续兼容，只改语义）：
+     meals    → 吃够500g蔬菜                    +1（每天上限 1）
+     weigh    → 吃够几种蔬菜                    +1/种（每天上限 3）
+     exercise → 健康吃饭                        +1/餐（每天上限 3）
+     scale    → 上秤                            +1（每天上限 1）
+     daily    → 每日任务（名字自定义，默认「日课」）+2（每天上限 1 次） */
+var MAX_MEALS=1, MAX_WEIGH=3, MAX_EXERCISE=3, MAX_SCALE=1, MAX_DAILY=1, DAY_CAP=10, CHALLENGE_PTS=20;
+/* ★★ S4 参赛者：4 人（含芋头 hyt）。本季恢复【赛季总结算】：称号 / 敬献全部启用 */
 var PARTICIPANTS=['gd','clm','lmh','hyt'];
 /* ★★ S1 荣誉存档（只作头像展示，不参与 S2 任何计分/结算）
    星星体系：1赛段冠军=1星；2星=小王(小王冠)；3星=大王(大王冠)；不足2星=平民(无冠)
@@ -438,13 +461,13 @@ var S1_HONORS={clm:{stars:3,level:'king'},
                hyt:{stars:0,level:null}};
 /* ★★ S2 初始化标记：用于判断「是否需要彻底重置」。
    修改这个值 = 强制所有客户端重置（赛季切换时改一次即可） */
-var SEASON_INIT_TAG='s3-大水赛季_seg1_20261123';
-/* â 2026-11-02 ç¨æ·è¦æ±ï¼çå åªå°æåèµå­£ç»ç®æ¶æç¨äºç§°å·ã
-   æ¯ä¸ªèµæ®µä¼èåªè®°æï¼crowns ç´¯å ï¼ï¼ä¸åºç§°å·ï¼
-   èµå­£å¨é¨ç»ææ¶æä¸é¢æ¹æ trueï¼ç§°å·ï¼æ²³è´¼å¬/æ²³è´¼çï¼æçæ */
-var SEASON_FINAL=false;
-var TRIBUTE=6;                 /* 赛段进贡：后二名各出 6r → 第一名收 12r */
-var KING_FEE=0, DUKE_FEE=0;    /* ★ S2 取消赛季敬献（无 5r/10r） */
+var SEASON_INIT_TAG='s4-蔬菜赛季_seg1_20261202';
+/* ★ 2026-11-02 用户要求：皇冠只在最后赛季结算时才用于称号。
+   每个赛段优胜只记星（crowns 累加），不出称号；
+   ★ S4 恢复赛季总结算 → 下面为 true，称号（河贼公 / 河贼王）生效 */
+var SEASON_FINAL=true;
+var TRIBUTE=6;                 /* 赛段进贡：第 2–4 名各出 6r → 第 1 名收 18r（收支恒为 0） */
+var KING_FEE=10, DUKE_FEE=5;   /* ★ S4 恢复赛季敬献：普通人→王 10r/人、普通人→公 5r/人、公→王 5r */
 var STORE_KEY='jianfei_score_v2';
 /* ★ 本期刺客写死为芋头（hyt）：设置面板不再开放修改，下一期再补充刺客计算规则 */
 /* ★ 2026-10-22 作者要求：本赛段暂不启用刺客（芋头不担任刺客）。
@@ -460,7 +483,7 @@ try{ if(/[?&]dev=1(?:&|$)/.test(String(location.search||''))) DEV_MODE=true; }ca
 /* ★ 2026-10-22：测试模式可由设置面板切换，状态存本机（刷新不丢） */
 try{ if(localStorage.getItem('jianfei_devmode')==='1') DEV_MODE=true; }catch(e){}
 /* ★ 赛段起始日：计分窗口 = 起始日 00:00 起，共 7 天（第 7 日 24:00 止） */
-var SEG_START_DEF='2026-11-23';
+var SEG_START_DEF='2026-12-02';
 var SEGMENT_DAYS=7;
 /* ★ 2026-10-19 新增：赛后补录期。
    赛段正常结束后，再宽限 BACKFILL_GRACE_DAYS 天，此期间仍可补录第 1..7 天的分（不得录未来）。
@@ -481,7 +504,8 @@ function freshState(){
       crowns:INIT_CROWNS[id],
       knives:INIT_KNIVES[id],
       challenge:{text:'',done:false,saved:false,revisions:0},
-      avatar:null
+      avatar:null,
+      taskName:''            /* ★ S4 每日任务的自定义名字（本人可改；空 = 界面显示「日课」） */
     };
   });
   return {
@@ -566,8 +590,9 @@ function migrate(s){
         /* ★ 2026-11-29：这里原来只搬 meals/weigh/exercise，scale（上秤）被整份丢掉 ——
            每次刷新 / 每次拉云端都会把已录的上秤分在本地抹掉，随后一上传就写回 0。
            现在四个字段全搬，旧数据缺 scale 补 0。 */
+        /* ★ 2026-12-01：S4 起五字段全搬（缺 daily 会每次刷新被抹掉 —— scale 当年就是这么丢的） */
         dd[dk]={meals:Number(dv.meals)||0, weigh:Number(dv.weigh)||0, exercise:Number(dv.exercise)||0,
-                scale:Number(dv.scale)||0};
+                scale:Number(dv.scale)||0, daily:Number(dv.daily)||0};
       }
       d.days=dd;
     }
@@ -582,6 +607,7 @@ function migrate(s){
       };
     }
     if(p.avatar) d.avatar=p.avatar;
+    if(typeof p.taskName==='string') d.taskName=p.taskName;   /* ★ S4 每日任务名称：个人数据，随本人走 */
   });
   return base;
 }
@@ -684,7 +710,7 @@ if(state._s2Reset){
     state.settled=false;
     localStorage.setItem(STORE_KEY,JSON.stringify(state));
   }catch(e){}
-  console.log('[S3] 大水赛季初始化完成：王冠清零、结算重置、起始日 '+state.segStart);
+console.log('[S4] 蔬菜赛季初始化完成：星数清零、结算重置、起始日 '+state.segStart);
 }
 /* ★ v4（3.3）：dayOverride 不跨会话持久化 —— 每次打开页面一律回到「今天」。
    只在本次会话内存里有效；要补录就往下拉框主动选一天。防"选过第3天之后每次打开都误录"。 */
@@ -694,6 +720,7 @@ var LAST_S=null;
 var editTarget=null;
 var undoStack=[];
 var chalDraft={};      /* 未点保存的挑战草稿（只在内存，不进 state） */
+var taskDraft={};      /* ★ S4 每日任务名称的未保存草稿（只在内存，不进 state） */
 
 /* =========================================================
    3. 时间 / 赛段
@@ -766,18 +793,19 @@ function windowHint(){
    4. 计分
    ========================================================= */
 function getDay(id,d){
-  if(!state.players[id].days[d]) state.players[id].days[d]={meals:0,weigh:0,exercise:0,scale:0};
+  if(!state.players[id].days[d]) state.players[id].days[d]={meals:0,weigh:0,exercise:0,scale:0,daily:0};
   return state.players[id].days[d];
 }
 function dayScore(id,d){
   var dt=state.players[id].days[d];
   if(!dt) return 0;
-  /* ★ S2 赛段2：喝水(喝够2L 且 ≥50%为热水) / 控糖 / 健康吃饭 / 上秤，每日上限 6 分（1+1+3+1） */
-  var m=Math.min(dt.meals||0,MAX_MEALS);      /* 喝够 2L 水 且 饮水≥50% 为热水（不满足不计分） */
-  var w=Math.min(dt.weigh||0,MAX_WEIGH);      /* 没喝含糖饮料（控糖） */
+  /* ★ S4 蔬菜赛季：蔬菜500g / 蔬菜种类 / 健康吃饭 / 上秤 / 每日任务，每日封顶 DAY_CAP=10 分 */
+  var m=Math.min(dt.meals||0,MAX_MEALS);      /* 吃够500g蔬菜：每天 1 分 */
+  var w=Math.min(dt.weigh||0,MAX_WEIGH);      /* 吃够几种蔬菜：每种 1 分，每天最多 3 分 */
   var e=Math.min(dt.exercise||0,MAX_EXERCISE);/* 健康吃饭：每餐 +1，每天最多 3 分 */
   var s=Math.min(dt.scale||0,MAX_SCALE);      /* 上秤：每天 +1 */
-  return m+w+e+s;
+  var dv=Math.min(dt.daily||0,MAX_DAILY)*2;   /* 每日任务：每天 1 次，每次 2 分 */
+  return Math.min(DAY_CAP,m+w+e+s+dv);        /* 每日封顶 10 分 */
 }
 function challengePts(id){
   var c=state.players[id].challenge;
@@ -808,12 +836,17 @@ function daysChecked(id){
 }
 function fullMealDays(id){
   var n=0;
-  for(var d=1;d<=SEGMENT_DAYS;d++){ var dt=state.players[id].days[d]; if(dt&&(dt.exercise||0)>=MAX_EXERCISE) n++; }   /* ★ 三餐全勤 = 健康吃饭满 3 餐（原先误用喝水字段） */
+  for(var d=1;d<=SEGMENT_DAYS;d++){ var dt=state.players[id].days[d]; if(dt&&(dt.exercise||0)>=MAX_EXERCISE) n++; }   /* ★ 健康吃饭满 3 餐的天数 */
   return n;
 }
 function weighDays(id){
   var n=0;
-  for(var d=1;d<=SEGMENT_DAYS;d++){ var dt=state.players[id].days[d]; if(dt&&(dt.weigh||0)>0) n++; }
+  for(var d=1;d<=SEGMENT_DAYS;d++){ var dt=state.players[id].days[d]; if(dt&&(dt.weigh||0)>0) n++; }   /* ★ 吃够几种蔬菜：录过的天数 */
+  return n;
+}
+function taskDays(id){
+  var n=0;
+  for(var d=1;d<=SEGMENT_DAYS;d++){ var dt=state.players[id].days[d]; if(dt&&(dt.daily||0)>0) n++; }   /* ★ 每日任务：完成的天数 */
   return n;
 }
 
@@ -822,7 +855,7 @@ function weighDays(id){
    ========================================================= */
 function crownsToLevel(c){ if(c>=3) return 'king'; if(c===2) return 'duke'; return null; }
 function curLevel(id){
-  if(!SEASON_FINAL) return null;   /* â èµæ®µä¸­ä¸åºç§°å·ï¼ç§°å·çå°èµå­£æ»ç»ç® */
+  if(!SEASON_FINAL) return null;   /* ★ 赛段中不出称号，称号留到赛季总结算 */
   if(state.titleAuto) return crownsToLevel(state.players[id].crowns);
   if(state.segTitle.king===id) return 'king';
   if(state.segTitle.duke===id) return 'duke';
@@ -887,7 +920,7 @@ function buildTribute(ranked){
     if(amt>0 && from && to && from!==to) out.push({from:from,to:to,amt:amt});
   }
   function allDistinct(){ for(var k=0;k<groups.length;k++){ if(groups[k].length!==1) return false; } return true; }
-  /* ★★ S2 规则：第 2..n 名各出 TRIBUTE=6r 给第 1 名（3人赛制 = 6+6 = 12r）
+  /* ★★ 进贡：第 2..n 名各出 TRIBUTE=6r 给第 1 名（S4 四人赛制 = 6×3 = 18r，收支恒为 0）
      （旧版写死 ids[3]/ids[2] 是 4 人交叉配对，3 人时会拿到 undefined 而崩） */
   function pairTopBottom(){
     if(ids.length<2) return;
@@ -990,11 +1023,12 @@ function computeSettlement(){
    6. 鼓励语（全篇不出现负面字眼）
    ========================================================= */
 /* ★ S2 赛段2 四项打卡的文案 */
-var S2_ITEMS={
-  meals:{name:'喝够2L水·≥50%热水', icon:'💧', tip:'今天喝够 2000ml 水，且其中一半以上是热水，才计 1 分'},
-  weigh:{name:'没喝含糖饮料', icon:'🚫', tip:'今天没喝奶茶/可乐等含糖饮料'},
+var S4_ITEMS={
+  meals:{name:'吃够500g蔬菜', icon:'🥬', tip:'今天吃够 500g 蔬菜，计 1 分（每天上限 1 分）'},
+  weigh:{name:'吃够几种蔬菜', icon:'🥕', tip:'今天吃了几种蔬菜就点几次，每种 +1，每天最多 3 分'},
   exercise:{name:'健康吃饭', icon:'🍚', tip:'今天按时健康吃饭（每餐 +1，每天最多 3 分）'},
-  scale:{name:'上秤', icon:'⚖️', tip:'今天上秤记录体重'}
+  scale:{name:'上秤', icon:'⚖️', tip:'今天上秤记录体重（每天 1 分）'},
+  daily:{name:'每日任务', icon:'📔', tip:'名字自己起（默认「日课」），每天点 1 次 +2 分'}
 };
 var POOL={
   king:'妈的，真牛逼！',
@@ -1107,7 +1141,7 @@ function renderBoard(){
       '<span class="avwrap"><span class="av">'+avatarInner(r.id)+'</span>'+s1HonorHTML(r.id)+'</span>'+
       '<span class="nmc"><span class="nm">'+ROSTER[r.id].name+'</span></span>'+
       '<span class="pt">'+r.score+'</span>';
-    li.title=ROSTER[r.id].name+'：日常分（喝水＋控糖＋健康吃饭＋上秤）'+dailyScore(r.id)+' ＋ 挑战分 '+challengePts(r.id)+' ＝ '+r.score+'\nS1 荣誉：'+(S1_HONORS[r.id]&&S1_HONORS[r.id].stars?S1_HONORS[r.id].stars+' 星':"无");
+    li.title=ROSTER[r.id].name+'：日常分（蔬菜500g＋蔬菜种类＋健康吃饭＋上秤＋每日任务）'+dailyScore(r.id)+' ＋ 挑战分 '+challengePts(r.id)+' ＝ '+r.score+'\nS1 荣誉：'+(S1_HONORS[r.id]&&S1_HONORS[r.id].stars?S1_HONORS[r.id].stars+' 星':"无");
     ul.appendChild(li); rank++;
   });
   renderBoardChal();
@@ -1123,7 +1157,7 @@ function renderBoardChal(){
     if(!txt) return;
     n++;
     var li=document.createElement('li');
-    var st=c.done?'<span class="st done">✅已完成 +12</span>':'<span class="st">未完成</span>';
+    var st=c.done?'<span class="st done">✅已完成 +20</span>':'<span class="st">未完成</span>';
     li.innerHTML='<span class="nm">'+ROSTER[id].name+'</span><span class="txt">——'+esc(txt)+'</span>'+st;
     ul.appendChild(li);
   });
@@ -1152,7 +1186,7 @@ function renderChallenges(){
     '<div class="av">'+avatarInner(id)+'</div>'+
     '<div class="crt"><div class="nm">'+ROSTER[id].name+' 的本期挑战</div>'+
     '<input type="text" id="chalInput"'+(editable?'':' disabled')+' placeholder="例如：每天走8000步…" value="'+esc(draft)+'"/></div>'+
-    '<label class="ck'+(c.done?'':' off')+'"><input type="checkbox" id="chalDone"'+(c.done?' checked':'')+'/>✅ 完成<br/>+12</label>';
+    '<label class="ck'+(c.done?'':' off')+'"><input type="checkbox" id="chalDone"'+(c.done?' checked':'')+'/>✅ 完成<br/>+20</label>';
   box.appendChild(row);
 
   var tip=editable
@@ -1170,7 +1204,7 @@ function renderChallenges(){
   $('chalDone').addEventListener('change',function(){
     state.players[id].challenge.done=this.checked;
     save(); renderAll();
-    toast(this.checked?(ROSTER[id].name+' 挑战完成 +12 分'):(ROSTER[id].name+' 挑战分已撤回 −12 分'));
+    toast(this.checked?(ROSTER[id].name+' 挑战完成 +20 分'):(ROSTER[id].name+' 挑战分已撤回 −20 分'));
   });
 }
 function saveChallengeText(id){
@@ -1195,14 +1229,16 @@ function renderCounter(){
   var id=editId();
   if(!id){ return; }
   var d=currentDay();
-  var dt=state.players[id].days[d]||{meals:0,weigh:0,exercise:0,scale:0};
-  var m=dt.meals||0, w=dt.weigh||0, e=dt.exercise||0, sc=dt.scale||0;
-  var mc=Math.min(m,MAX_MEALS), wc=Math.min(w,MAX_WEIGH), ec=Math.min(e,MAX_EXERCISE), scc=Math.min(sc,MAX_SCALE);
-  var mealFull=(m>=MAX_MEALS);          /* ★ 喝水每天 1 分（需同时满足：喝够2L＋饮水≥50%为热水） */
-  var wFull=(w>=MAX_WEIGH);             /* ★ S2：无糖每天 1 次 */
+  var dt=state.players[id].days[d]||{meals:0,weigh:0,exercise:0,scale:0,daily:0};
+  var m=dt.meals||0, w=dt.weigh||0, e=dt.exercise||0, sc=dt.scale||0, dv=dt.daily||0;
+  var mc=Math.min(m,MAX_MEALS), wc=Math.min(w,MAX_WEIGH), ec=Math.min(e,MAX_EXERCISE),
+      scc=Math.min(sc,MAX_SCALE), dvc=Math.min(dv,MAX_DAILY)*2;
+  var tname=taskNameOf(id);
+  var mealFull=(m>=MAX_MEALS);          /* ★ 吃够500g蔬菜：每天 1 分 */
+  var wFull=(w>=MAX_WEIGH);             /* ★ 吃够几种蔬菜：每天最多 3 种 */
   var exFull=(e>=MAX_EXERCISE);         /* ★ 健康吃饭满 3 次 → 锁住（每天最多 3 分） */
   var scFull=(sc>=MAX_SCALE);           /* ★ 上秤：每天 1 次 */
-  var overWeigh=(w>MAX_WEIGH);
+  var dvFull=(dv>=MAX_DAILY);           /* ★ 每日任务：每天 1 次（2 分） */
 
   var who='<div class="av">'+avatarInner(id)+'</div><b>'+ROSTER[id].name+'</b>';
   who+='<span class="starnum" title="本季星数">'+starStr(id)+'</span>';   /* ★ 星星只显示在计分栏头像旁 */
@@ -1213,14 +1249,13 @@ function renderCounter(){
 
   var dscore=dailyScore(id), cpts=challengePts(id);
   $('counterStat').innerHTML=
-    '第 '+d+' 天：💧喝够2L水 '+m+'/'+MAX_MEALS+' <span class="cap">（计 '+mc+' 分'+(mealFull?' · 已满':'')+'）</span> · 🚫没喝含糖饮料 '+w+'/'+MAX_WEIGH+' <span class="cap">（计 '+wc+' 分'+(wFull?' · 已满':'')+'）</span><br/>'+
-    '🍚健康吃饭 '+e+'/'+MAX_EXERCISE+' <span class="cap">（计 '+ec+' 分'+(exFull?' · 已满':'')+'）</span> · ⚖️上秤 '+sc+'/'+MAX_SCALE+' <span class="cap">（计 '+scc+' 分'+(scFull?' · 已满':'')+'）</span><br/>'+
-    '本日得分 <b>'+(mc+wc+ec+scc)+'</b> / '+DAY_CAP+' 分（喝水 '+mc+' + 控糖 '+wc+' + 健康吃饭 '+ec+' + 上秤 '+scc+'） &nbsp;·&nbsp; 赛段总分 <b>'+totalScore(id)+'</b> 分 '+
+    '第 '+d+' 天：🥬蔬菜500g '+m+'/'+MAX_MEALS+' <span class="cap">（计 '+mc+' 分'+(mealFull?' · 已满':'')+'）</span> · 🥕蔬菜种类 '+w+'/'+MAX_WEIGH+' <span class="cap">（计 '+wc+' 分'+(wFull?' · 已满':'')+'）</span><br/>'+
+    '🍚健康吃饭 '+e+'/'+MAX_EXERCISE+' <span class="cap">（计 '+ec+' 分'+(exFull?' · 已满':'')+'）</span> · ⚖️上秤 '+sc+'/'+MAX_SCALE+' <span class="cap">（计 '+scc+' 分'+(scFull?' · 已满':'')+'）</span> · 📔'+esc(tname)+' '+dv+'/'+MAX_DAILY+' <span class="cap">（计 '+dvc+' 分'+(dvFull?' · 已满':'')+'）</span><br/>'+
+    '本日得分 <b>'+(mc+wc+ec+scc+dvc)+'</b> / '+DAY_CAP+' 分（蔬菜500g '+mc+' + 蔬菜种类 '+wc+' + 健康吃饭 '+ec+' + 上秤 '+scc+' + '+esc(tname)+' '+dvc+'） &nbsp;·&nbsp; 赛段总分 <b>'+totalScore(id)+'</b> 分 '+
     '<span class="cap">（日常 '+dscore+' ＋ 挑战 '+cpts+'）</span>'+
-    '<br/><span class="cap">喝水计分口径：喝够2L 且 饮水≥50%为热水（两条件同时满足才计 1 分，只喝够水不计分）· 控糖 1 分 · 健康吃饭每餐 1 分（每天最多 3 分）· 上秤 1 分，合计每日上限 '+DAY_CAP+' 分</span>'+
-    (mealFull?'<br/><span class="cap">💧喝水 ✅ 已记（按“喝够2L 且 ≥50% 为热水”计 1 分）</span>':'')+
-    (exFull?'<br/><span class="cap">🍚健康吃饭 '+MAX_EXERCISE+'/'+MAX_EXERCISE+' 已满（每天最多 3 分）</span>':'')+
-    '';
+    '<br/><span class="cap">计分口径：蔬菜500g 1 分 · 蔬菜种类 每 1 种 1 分（每天最多 3 分）· 健康吃饭 每餐 1 分（每天最多 3 分）· 上秤 1 分 · 每日任务 1 次 2 分，合计每日上限 '+DAY_CAP+' 分</span>'+
+    (mealFull?'<br/><span class="cap">🥬 蔬菜500g ✅ 已记（每天 1 分）</span>':'')+
+    (exFull?'<br/><span class="cap">🍚 健康吃饭 '+MAX_EXERCISE+'/'+MAX_EXERCISE+' 已满（每天最多 3 分）</span>':'')+
     '';
 
   var sel=$('daySelect');
@@ -1236,13 +1271,24 @@ function renderCounter(){
   sel.disabled=!scoringOpen();
 
   var open=scoringOpen();
-  $('btnMeal').disabled=!open||mealFull;    /* ★ 喝水：每天 1 分（喝够2L 且 ≥50% 为热水） */
-  $('btnWeigh').disabled=!open||wFull;      /* ★ 没喝含糖饮料：每天 1 次 */
+  $('btnMeal').disabled=!open||mealFull;    /* ★ 蔬菜500g：每天 1 分 */
+  $('btnWeigh').disabled=!open||wFull;      /* ★ 蔬菜种类：每天最多 3 分（用自己的上限变量，别串锁） */
   $('btnExercise').disabled=!open||exFull;  /* ★ 健康吃饭：每天最多 3 次 */
   $('btnScale').disabled=!open||scFull;     /* ★ 上秤：每天 1 次 */
+  $('btnDaily').disabled=!open||dvFull;     /* ★ 每日任务：每天 1 次（2 分） */
   $('btnUndo').disabled=!open;
   $('btnClear').disabled=!open;
   $('btnSettle').disabled=!settleOpen();
+
+  /* ★ 每日任务：按钮文案跟自定义名字走；输入框保留未保存的草稿（renderAll 不吞输入） */
+  $('btnDaily').textContent='＋ 每日任务：'+tname+'（+2）';
+  var tin=$('taskNameInput');
+  if(tin){
+    var _tv=(taskDraft[id]!==undefined)?taskDraft[id]:(state.players[id].taskName||'');
+    if(document.activeElement!==tin) tin.value=_tv;
+  }
+  var th=$('taskHint');
+  if(th) th.textContent='当前显示「'+tname+'」· 点一次 +2 分（每天最多 1 次）· 名字随时可改，不填就叫「日课」';
 
   var hint=$('lockHint');
   /* ★ v4（3.4）：选中「今天」→ 文案与改动前逐字相同；选中过去某天 → 一句补录提醒（不新增元素）。
@@ -1268,22 +1314,24 @@ function toast(msg){
   var t=$('toast'); t.textContent=msg; t.classList.add('show');
   clearTimeout(t._tm); t._tm=setTimeout(function(){ t.classList.remove('show'); },1800);
 }
-function addMeal(){
+function addMeal(){                      /* ★ 吃够500g蔬菜：每天 1 次，1 次 = 1 分 */
   if(!scoringOpen()) return;
   var id=editId(), d=currentDay(), dt=getDay(id,d);
   var before=(dt.meals||0);
-  if(before>=MAX_MEALS){ toast('今天已经记过💧喝水啦（需喝够2L 且 ≥50% 为热水）'); return; }
+  if(before>=MAX_MEALS){ toast('今天已经记过🥬吃够500g蔬菜啦（每天只计 1 分）'); return; }
   dt.meals=Math.min(before+1,MAX_MEALS);
   undoStack.push({id:id,day:d,field:'meals',delta:dt.meals-before});
-  toast('💧 喝水 +1 · 计分口径：喝够2L 且 饮水≥50% 为热水');
+  toast('🥬 吃够500g蔬菜 +1');
   save(); renderAll();
 }
-function addWeigh(){
+function addWeigh(){                     /* ★ 吃够几种蔬菜：点一次 = 吃了第 N 种，每种 +1 分，每天最多 3 分 */
   if(!scoringOpen()) return;
   var id=editId(), d=currentDay(), dt=getDay(id,d);
   var before=(dt.weigh||0);
-  dt.weigh=Math.min(before+1,9);
+  if(before>=MAX_WEIGH){ toast('今天蔬菜种类已记满（每天最多 '+MAX_WEIGH+' 种 = '+MAX_WEIGH+' 分）'); return; }
+  dt.weigh=Math.min(before+1,MAX_WEIGH);
   undoStack.push({id:id,day:d,field:'weigh',delta:dt.weigh-before});
+  toast('🥕 第 '+(before+1)+' 种蔬菜 +1');
   save(); renderAll();
 }
 function addExercise(){                   /* ★ 健康吃饭：每天最多 3 次，1 次 = 1 分 */
@@ -1304,6 +1352,32 @@ function addScale(){                      /* ★ 上秤：每天最多 1 次，1
   undoStack.push({id:id,day:d,field:'scale',delta:dt.scale-before});
   save(); renderAll();
 }
+function addDaily(){                      /* ★ 每日任务（名字自定义，默认「日课」）：每天 1 次，1 次 = 2 分 */
+  if(!scoringOpen()) return;
+  var id=editId(), d=currentDay(), dt=getDay(id,d);
+  var before=(dt.daily||0);
+  if(before>=MAX_DAILY){ toast(taskNameOf(id)+" 今天已经记过啦（每天 1 次 = 2 分）"); return; }
+  dt.daily=Math.min(before+1,MAX_DAILY);
+  undoStack.push({id:id,day:d,field:'daily',delta:dt.daily-before});
+  toast('📔 '+taskNameOf(id)+' +2 分');
+  save(); renderAll();
+}
+function taskNameOf(id){                  /* ★ 每日任务的显示名：没起名 → 「日课」 */
+  var p=state.players[id];
+  var t=(p&&typeof p.taskName==='string')?String(p.taskName).trim():'';
+  return t||'日课';
+}
+function saveTaskName(){                  /* ★ 保存自定义任务名：可反复改、无锁定次数；留空 = 回到「日课」 */
+  var id=editId();
+  if(!id) return;
+  var inp=$('taskNameInput');
+  var raw=(inp&&typeof inp.value==='string')?inp.value:(taskDraft[id]!==undefined?taskDraft[id]:(state.players[id].taskName||''));
+  var t=String(raw||'').trim();
+  state.players[id].taskName=t;
+  delete taskDraft[id];
+  save(); renderAll();
+  toast(t?('✔ 每日任务名称已保存：'+t):'已清空名称，默认显示「日课」');
+}
 function undo(){
   if(!scoringOpen()) return;
   var a=undoStack.pop();
@@ -1317,7 +1391,7 @@ function undo(){
 function clearDay(){
   if(!scoringOpen()) return;
   var id=editId(), d=currentDay();
-  state.players[id].days[d]={meals:0,weigh:0,exercise:0,scale:0};
+  state.players[id].days[d]={meals:0,weigh:0,exercise:0,scale:0,daily:0};
   markVolatileDay(d);                    /* ★ 清空本日：本轮上传该天用本地值，别被 max 顶回来 */
   undoStack=[];
   save(); renderAll(); toast('已清空第'+d+'天');
@@ -1446,11 +1520,12 @@ function renderCard(){
     var quote=encouragement(id,S);
     $('cardBody').innerHTML=
       '<h2>🎉 祝贺你成功完赛【'+state.season+'】</h2>'+
-      '<div style="text-align:center;font-size:15px;font-weight:900;color:#0b6d9e;margin:6px 0 8px;">本赛季你的记录</div>'+
+      '<div style="text-align:center;font-size:15px;font-weight:900;color:#1E7C3A;margin:6px 0 8px;">本赛季你的记录</div>'+
       '<div class="recgrid">'+
         '<div class="r"><span>打卡天数</span><span>'+daysChecked(id)+' / '+SEGMENT_DAYS+' 天</span></div>'+
-        '<div class="r"><span>三餐全勤</span><span>'+fullMealDays(id)+' 天</span></div>'+
-        '<div class="r"><span>没喝含糖·记录</span><span>'+weighDays(id)+' 天</span></div>'+
+        '<div class="r"><span>健康吃饭满3餐</span><span>'+fullMealDays(id)+' 天</span></div>'+
+        '<div class="r"><span>蔬菜种类·记录</span><span>'+weighDays(id)+' 天</span></div>'+
+        '<div class="r"><span>每日任务·记录</span><span>'+taskDays(id)+' 天</span></div>'+
         '<div class="r"><span>挑战完成</span><span>'+done+' 个</span></div>'+
         '<div class="r"><span>累计皇冠</span><span>'+state.players[id].crowns+' 顶 👑</span></div>'+
         '<div class="r"><span>总分</span><span>'+totalScore(id)+' 分</span></div>'+
@@ -1478,7 +1553,7 @@ function showMain(){
   renderAll();
 }
 function loginAs(id){
-  state.currentUser=id; editTarget=null; undoStack=[]; chalDraft={};
+  state.currentUser=id; editTarget=null; undoStack=[]; chalDraft={}; taskDraft={};
   save({quiet:true});          /* ★ 登录状态是本机的事：不刷 updatedAt，也不触发上传 */
   showMain(); toast('欢迎，'+ROSTER[id].name+'！');
   if(SYNC.token){
@@ -1488,7 +1563,7 @@ function loginAs(id){
   }
 }
 function logout(){
-  state.currentUser=null; editTarget=null; chalDraft={};
+  state.currentUser=null; editTarget=null; chalDraft={}; taskDraft={};
   save({quiet:true}); showLogin();
 }
 
@@ -1525,7 +1600,7 @@ function doReset(){
         settled/crownBase/lastTop2/currentUser/segTitle/titleAuto/dayOverride 全部重置 */
   state=freshState();
   /* 2) 内存里的临时变量也一并清空 */
-  chalDraft={}; editTarget=null; undoStack=[]; cardPage=1; LAST_S=null;
+  chalDraft={}; taskDraft={}; editTarget=null; undoStack=[]; cardPage=1; LAST_S=null;
   /* 3) 本机存储清干净后再写回初始状态（刷新后仍是初始） */
   try{ localStorage.removeItem(STORE_KEY); }catch(e){}
   save();
@@ -1572,6 +1647,13 @@ function bind(){
   $('btnWeigh').onclick=addWeigh;
   $('btnExercise').onclick=addExercise;
   $('btnScale').onclick=addScale;
+  $('btnDaily').onclick=addDaily;
+  var _tin=$('taskNameInput');
+  if(_tin){
+    _tin.addEventListener('input',function(){ var _id=editId(); if(_id) taskDraft[_id]=this.value; });
+    _tin.addEventListener('change',function(){ var _id=editId(); if(_id) taskDraft[_id]=this.value; });
+  }
+  var _tsb=$('btnTaskSave'); if(_tsb) _tsb.onclick=saveTaskName;
   $('btnUndo').onclick=undo;
   $('btnClear').onclick=clearDay;
   $('btnSave').onclick=function(){ save(); toast('已保存到本机'); };
@@ -1846,7 +1928,7 @@ function stateHasData(s){
     if(c&&(c.text||c.done||c.saved)) return true;
     for(var d=1;d<=SEGMENT_DAYS;d++){
       var dt=p.days&&p.days[d];
-      if(dt&&((dt.meals||0)>0||(dt.weigh||0)>0||(dt.exercise||0)>0||(dt.scale||0)>0)) return true;   /* ★ 带 scale，别把「只有上秤分」的数据当成空 */
+      if(dt&&((dt.meals||0)>0||(dt.weigh||0)>0||(dt.exercise||0)>0||(dt.scale||0)>0||(dt.daily||0)>0)) return true;   /* ★ 五字段都算：别把「只有上秤 / 只有日课分」的数据当成空 */
     }
   }
   return false;
@@ -1872,7 +1954,7 @@ function applyRemote(remote){
        本机没登录过就老老实实回登录页，别把人塞进别人的身份里。 */
     state.currentUser=ROSTER[keepUser]?keepUser:null;
     state.dayOverride=keepDay;
-    chalDraft={}; editTarget=null; undoStack=[];
+    chalDraft={}; taskDraft={}; editTarget=null; undoStack=[];
     clearVolatileDays();                 /* ★ 状态已被云端整份替换，减分标记作废 */
     save({quiet:true});
     if(state.currentUser&&ROSTER[state.currentUser]) showMain(); else showLogin();
@@ -1890,7 +1972,7 @@ function applyRemote(remote){
    ★ 例外：本会话内被「撤销 / 清空本日」显式减分过的那一天，直接用本地值、跳过 max，
            否则撤销当场就失效。标记只存内存（volatileDays），不进 localStorage、不上云，
            上传成功后清空 → 下一次正常上传即恢复 max 行为。 */
-var DAY_FIELDS=['meals','weigh','exercise','scale'];
+var DAY_FIELDS=['meals','weigh','exercise','scale','daily'];   /* ★ S4：五字段逐天取 max */
 var volatileDays={};
 function markVolatileDay(d){ if(d!==undefined&&d!==null&&d!=='') volatileDays[String(d)]=true; }
 function isVolatileDay(d){ return !!volatileDays[String(d)]; }
@@ -1967,6 +2049,7 @@ function doUpload(opt){
             var _mine={days:mergeMineDays(_m.players[_me].days||{},remote.players[_me].days||{}),
                        challenge:_m.players[_me].challenge,
                        avatar:_m.players[_me].avatar,
+                       taskName:_m.players[_me].taskName,
                        crowns:remote.players[_me].crowns,
                        knives:remote.players[_me].knives};
             _m.players[_me]=_mine;
@@ -2288,8 +2371,11 @@ window.APP={
     state.players[id].challenge={text:text||'',done:!!done,saved:!!text,revisions:0};
     save(); renderAll();
   },
-  _add:function(kind){ if(kind==='weigh') addWeigh(); else if(kind==='exercise') addExercise(); else addMeal(); },
-  _addScale:function(){ addScale(); },
+  _add:function(kind){ if(kind==='weigh') addWeigh(); else if(kind==='exercise') addExercise(); else if(kind==='scale') addScale(); else if(kind==='daily') addDaily(); else addMeal(); },
+  _addScale:function(){ addScale(); },
+  _addDaily:function(){ addDaily(); },
+  _taskName:function(id){ return taskNameOf(id||editId()); },
+  _saveTask:function(n){ var id=editId(); if(!id) return; state.players[id].taskName=String(n||'').trim(); save(); renderAll(); return taskNameOf(id); },
   _undo:function(){ undo(); },
   _clear:function(){ clearDay(); },
   /* ★ 自测：本人 days 合并（逐天取max）与「减分标记」 */
@@ -2334,7 +2420,7 @@ window.APP={
     var parsed;
     try{ parsed=JSON.parse(String(txt)); }catch(e){ return 'ERROR:不是合法JSON'; }
     if(!isOurState(parsed)) return 'ERROR:不是本应用备份';
-    state=migrate(parsed); chalDraft={}; editTarget=null; undoStack=[]; save();
+    state=migrate(parsed); chalDraft={}; taskDraft={};
     if(state.currentUser&&ROSTER[state.currentUser]) showMain(); else showLogin();
     return 'OK';
   },
@@ -2350,13 +2436,14 @@ window.APP={
       if(t<0) t=0;
       for(var d=1;d<=SEGMENT_DAYS&&t>0;d++){
         var take=Math.min(DAY_CAP,t);
-        var meals=Math.min(MAX_MEALS,take);
-        var rest=take-meals;
-        var weigh=Math.min(MAX_WEIGH,rest);
-        var exercise=Math.min(MAX_EXERCISE,rest-weigh);
-        var scale=Math.min(MAX_SCALE,take-meals-weigh-exercise);
-        state.players[id].days[d]={meals:meals,weigh:weigh,exercise:exercise,scale:scale};
-        t-=take;
+        var left=take;
+        var meals=Math.min(MAX_MEALS,left);            left-=meals;
+        var weigh=Math.min(MAX_WEIGH,left);            left-=weigh;
+        var exercise=Math.min(MAX_EXERCISE,left);      left-=exercise;
+        var scale=Math.min(MAX_SCALE,left);            left-=scale;
+        var daily=(left>=MAX_DAILY*2)?MAX_DAILY:0;      left-=daily*2;   /* ★ 每日任务 1 次 = 2 分 */
+        state.players[id].days[d]={meals:meals,weigh:weigh,exercise:exercise,scale:scale,daily:daily};
+        t-=(take-left);
       }
       if(t>0){ state.players[id].challenge={text:'测试',done:true,saved:true,revisions:0}; }
     });
